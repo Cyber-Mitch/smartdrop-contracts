@@ -12,4 +12,9 @@ doctest    = false
 soroban-sdk = { workspace = true }
 
 [dev-dependencies]
-soroban-sdk = { workspace = true, features = ["testutils"] }
+soroban-sdk  = { workspace = true, features = ["testutils"] }
+# Only needed by tests/factory_pool_integration.rs (#87), which drives a
+# factory-deployed pool through farming-pool's generated typed client.
+# factory/src/test.rs itself doesn't need this — it loads the real WASM via
+# `contractimport!` instead (see ca4c910).
+farming-pool = { path = "../farming-pool" }
